@@ -1,16 +1,16 @@
-CC      = g++-9 
+CC      = g++-14 
 CFLAGS  = -g -Wall -fopenmp 
 EXEC    = dragoncello
 LIB     = libdragoncello.a
 AR      = ar
 ARFLAGS = rcs
 
-GSL_DIR = /usr/local/Cellar/gsl/2.5
+GSL_DIR = /usr/local/Cellar/gsl/2.8
 
 INCDIR += -I$(GSL_DIR)/include
 LIBDIR += -L$(GSL_DIR)/lib -lgsl -lgslcblas
 
-OBJS += algorithm.o buildgrids.o dragoncello.o run2D.o 
+OBJS += algorithm.o buildgrids.o dragoncello.o run2D.o run3D.o runAdi2D.o
 
 all: $(EXEC) $(LIB)
 

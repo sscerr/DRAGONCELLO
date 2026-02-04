@@ -41,10 +41,26 @@ public:
   void initEmptyGrids();
   void initGrids();
   void initSource();
+  void initSource_cartesian();
   void initBfield();
+  void initBfield_cartesian();
+  void initSpatialDiffusion();
   void initAnisoSpatialDiffusion();
+  void initAnisoSpatialDiffusion_cartesian();
   void initDriftLikeVelocities();
+  void initDriftLikeVelocities_cartesian();
+  void initMomentumDiffusion();
   void initEloss();
+  void initAnalyticalSolution(double);
+
+  double compute_synchrotron(int, int, int, int); 
+  double compute_InverseCompton(int, int, int ,int);
+  double compute_InverseCompton_CMB(int, int, int ,int);
+  double compute_InverseCompton_IR(int, int, int ,int);
+  double compute_InverseCompton_Optical(int, int, int ,int);
+  double compute_InverseCompton_UV_I(int, int, int ,int);
+  double compute_InverseCompton_UV_II(int, int, int ,int);
+  double compute_InverseCompton_UV_III(int, int, int ,int);
   
   void dumpSpectra();
   void dumpSpectra_2(int counter);
@@ -54,23 +70,45 @@ public:
   void compute_epsilon(int counter);  
 
   void computeResidualLosses(int);
+  void computeResidualDiff(int);
   void computeResidualDiffAniso(int);
 
   void computeSourceEnergyIntegral(int, int, int);
   void computeSolutionEnergyIntegral(int, int, int);
+  void computeReaccelerationPower(int, int, int);
    
+  void initCN2D();
   void initCN2Daniso();
+  void initCN2Daniso_cartesian();
+  
+  void initReacceleration2D(int,int);
+  void initReacceleration2DCentral(int,int);
+  void initReacceleration2DForward(int,int);
+  void initEloss2D(int,int);
   
   void Run2D();
     
+  void propagateInZ(double dt, double dtbar, int counter);
   void propagateInZaniso(double dt, double dtbar, int counter);
+  void propagateInR(double dt, double dtbar, int counter);
   void propagateInRaniso(double dt, double dtbar, int counter);
+  void propagateInXaniso(double dt, double dtbar, int counter);
   void propagateMixedDerivatives(double dt, double dtbar, int counter);
-  void propagateEloss(double dt, double dtbar);
+  void propagateMixedDerivatives_cartesian(double dt, double dtbar, int counter);
+  void propagateInPGalprop(double dt, double dtbar);  
+  void propagateReaccGalprop(double dt, double dtbar);
+  void propagateReaccCentral(double dt, double dtbar);
+  void propagateReaccForward(double dt, double dtbar);
+  void propagateReaccCentralMelo(double dt, double dtbar, int counter);
+  void propagateElossGalprop(double dt, double dtbar);
+  void propagateElossPiero(double dt, double dtbar);
+  void propagateInPExplicit(double dt, double dtbar);  
   
   void printLocalFlux();
   void dumpSolution(int counter);
 
+  void RunAdi2D();
+  void Run3D();
   
   inline long int index(int ix, int iy, int iz, int ip) {
     return  (((ix * ny + iy) * nz + iz) * np + ip);
@@ -126,6 +164,7 @@ private:
   vector<double> b_x;  // b_x = B_x/|B| magnetic field unit vector projected along x   
   vector<double> b_y;  // b_y = B_y/|B| 
   vector<double> b_z;  // same as before, but along z
+  vector<double> modB; // |B| = sqrt(Bx*Bx + By*By + Bz*Bz)
 
   vector<double> diffusionCoefficient;      //(r,z,p) or (x,y,z,p)
   vector<double> diffusionCoefficient_xx;      //(r,z,p) or (x,y,z,p)
@@ -145,6 +184,13 @@ private:
   
   vector<double> reaccelerationCoefficient;      //(r,z,p) or (x,y,z,p)
   vector<double> energyLossTerm;      //(r,z,p) or (x,y,z,p)
+  // for testing purposes
+  vector<double> energyLossTerm_CMB;     //(r,z,p) or (x,y,z,p)
+  vector<double> energyLossTerm_IR;      //(r,z,p) or (x,y,z,p)
+  vector<double> energyLossTerm_Optical; //(r,z,p) or (x,y,z,p)
+  vector<double> energyLossTerm_UV_I;    //(r,z,p) or (x,y,z,p)
+  vector<double> energyLossTerm_UV_II;   //(r,z,p) or (x,y,z,p)
+  vector<double> energyLossTerm_UV_III;  //(r,z,p) or (x,y,z,p)
 
   vector<double> upperDiagonalZ;
   vector<double> lowerDiagonalZ;
